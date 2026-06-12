@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crepeland – Plan de Lanzamiento Digital</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:   #FDF6EC;
+    --warm:    #F5E6CC;
+    --brown:   #3B1F0E;
+    --caramel: #C8783A;
+    --gold:    #E8A84A;
+    --blush:   #F2C4A0;
+    --text:    #4A2C14;
+    --muted:   #8B6347;
+    --white:   #FFFFFF;
+    --green:   #4A7C59;
+    --purple:  #8B4DBF;
+  }
+
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+  /* HERO */
+  .hero {
+    background: var(--brown);
+    padding: 56px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 0%, rgba(200,120,58,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 600; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 8vw, 64px); font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 10px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: 15px; color: var(--blush); font-weight: 300; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .hero-meta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .meta-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(232,168,74,0.35); border-radius: 100px; padding: 8px 20px; font-size: 12px; color: var(--gold); font-weight: 500; }
+
+  .countdown-bar { background: var(--caramel); padding: 14px 32px; text-align: center; font-size: 13px; font-weight: 600; color: var(--white); }
+  .countdown-bar span { background: rgba(0,0,0,0.2); border-radius: 6px; padding: 2px 10px; margin: 0 4px; font-size: 15px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+  .section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--brown); margin-bottom: 6px; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  /* OVERVIEW */
+  .overview { padding: 48px 0 12px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .card { background: var(--white); border-radius: 16px; padding: 24px 20px; border: 1px solid rgba(200,120,58,0.12); text-align: center; }
+  .card-icon { font-size: 28px; margin-bottom: 10px; }
+  .card-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--caramel); line-height: 1; margin-bottom: 4px; }
+  .card-label { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+
+  /* TABS */
+  .fases-section { padding: 8px 0 48px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 18px; border-radius: 100px; border: 1.5px solid rgba(0,0,0,0.1); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: var(--white); color: var(--muted); font-family: 'Inter', sans-serif; }
+  .tab-btn.active { background: var(--brown); color: var(--gold); border-color: var(--brown); }
+  .fase-panel { display: none; }
+  .fase-panel.active { display: block; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item { display: grid; grid-template-columns: 100px 1fr; gap: 0 20px; }
+  .tl-date { padding: 0 0 0px; text-align: right; }
+  .tl-date-inner { display: inline-block; background: var(--warm); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 600; color: var(--caramel); line-height: 1.3; text-align: center; }
+  .tl-line { position: relative; padding: 0 0 0 24px; border-left: 2px solid rgba(200,120,58,0.2); margin-bottom: 32px; }
+  .tl-line::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--caramel); border: 2px solid var(--cream); }
+
+  .tl-type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .tl-type.reel { color: var(--caramel); }
+  .tl-type.historia { color: var(--green); }
+  .tl-type.especial { color: var(--purple); }
+
+  .tl-title { font-size: 16px; font-weight: 700; color: var(--brown); margin-bottom: 8px; line-height: 1.3; }
+  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+
+  /* PRODUCCIÓN ACCORDION */
+  .prod-block { background: var(--white); border-radius: 14px; border: 1px solid rgba(200,120,58,0.15); margin-bottom: 10px; overflow: hidden; }
+  .prod-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; cursor: pointer; user-select: none; }
+  .prod-header:hover { background: rgba(200,120,58,0.04); }
+  .prod-header-left { display: flex; align-items: center; gap: 10px; }
+  .prod-badge { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; }
+  .badge-tomas { background: rgba(200,120,58,0.12); color: var(--caramel); }
+  .badge-edit { background: rgba(74,124,89,0.12); color: var(--green); }
+  .badge-musica { background: rgba(139,77,191,0.1); color: var(--purple); }
+  .badge-caption { background: rgba(59,31,14,0.08); color: var(--brown); }
+  .badge-tip { background: rgba(232,168,74,0.15); color: #8B6010; }
+  .prod-header-title { font-size: 13px; font-weight: 600; color: var(--brown); }
+  .prod-arrow { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+  .prod-arrow.open { transform: rotate(180deg); }
+  .prod-body { display: none; padding: 0 18px 16px; border-top: 1px solid rgba(200,120,58,0.1); }
+  .prod-body.open { display: block; }
+  .prod-list { list-style: none; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .prod-list li { font-size: 13px; color: var(--text); line-height: 1.5; padding-left: 16px; position: relative; }
+  .prod-list li::before { content: '→'; position: absolute; left: 0; color: var(--caramel); font-weight: 700; }
+  .prod-list li strong { color: var(--brown); }
+  .prod-tip { background: rgba(232,168,74,0.1); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: 12px; font-size: 12px; color: var(--text); line-height: 1.5; }
+
+  .tl-cta { font-size: 12px; color: var(--white); background: var(--caramel); display: inline-block; padding: 4px 14px; border-radius: 100px; margin-top: 8px; font-weight: 600; }
+
+  /* HISTORIAS */
+  .historias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+  .historia-card { background: var(--white); border-radius: 14px; padding: 16px; border-left: 3px solid var(--green); }
+  .historia-card.mundial { border-left-color: var(--gold); }
+  .historia-card h4 { font-size: 13px; font-weight: 700; color: var(--brown); margin-bottom: 5px; }
+  .historia-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .historia-card .como { font-size: 11px; color: var(--caramel); font-weight: 600; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(200,120,58,0.12); line-height: 1.4; }
+
+  /* ENTREGABLES */
+  .entregables-section { padding: 0 0 48px; }
+  .entregables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .entregable-card { background: var(--brown); color: var(--white); border-radius: 16px; padding: 22px 18px; text-align: center; }
+  .entregable-card .num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .entregable-card .label { font-size: 12px; color: var(--blush); margin-top: 4px; line-height: 1.4; }
+
+  /* PAQUETE */
+  .paquete-section { padding: 0 0 48px; }
+  .paquete-box { background: var(--white); border-radius: 20px; padding: 32px; border: 2px solid var(--gold); position: relative; overflow: hidden; }
+  .paquete-box::before { content: '"Arranque Digital"'; position: absolute; top: 20px; right: 24px; font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--gold); font-weight: 700; }
+  .paquete-price { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; color: var(--caramel); margin-bottom: 4px; }
+  .paquete-price span { font-size: 18px; color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 400; }
+  .paquete-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 24px; }
+  .paquete-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text); line-height: 1.4; }
+  .paquete-item::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* NOTAS */
+  .notas-section { padding: 0 0 56px; }
+  .nota-box { background: rgba(59,31,14,0.05); border-radius: 14px; padding: 20px 24px; margin-bottom: 12px; border-left: 3px solid var(--caramel); font-size: 13px; color: var(--text); line-height: 1.6; }
+  .nota-box strong { color: var(--brown); }
+
+  footer { background: var(--brown); padding: 28px 32px; text-align: center; }
+  footer p { color: var(--blush); font-size: 12px; }
+  footer strong { color: var(--gold); }
+
+  @media (max-width: 560px) {
+    .hero { padding: 40px 20px 36px; }
+    .tl-item { grid-template-columns: 78px 1fr; }
+    .paquete-box::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Plan de Lanzamiento Digital</div>
+  <h1><span>Crepeland</span><br>nace en redes</h1>
+  <p class="hero-sub">Estrategia de contenido orgánico para construir comunidad antes de la inauguración y llenar el local el primer día.</p>
+  <div class="hero-meta">
+    <div class="meta-pill">📅 Inicio: ~18 jun</div>
+    <div class="meta-pill">🎉 Inauguración: 1 jul</div>
+    <div class="meta-pill">📱 100% orgánico · Teléfono</div>
+    <div class="meta-pill">⚽ Conectado al Mundial</div>
+  </div>
+</div>
+
+<div class="countdown-bar">
+  🚀 Desde el primer post hasta la inauguración: <span>~14 días</span> para construir expectativa real
+</div>
+
+<div class="container">
+
+  <div class="overview">
+    <div class="section-title">Lo que vamos a lograr</div>
+    <div class="section-sub">En menos de 3 semanas, Crepeland llega a su inauguración con audiencia activa, expectativa generada y comunidad interesada en visitar el local.</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <div class="card-num">6</div>
+        <div class="card-label">Reels producidos<br>(4 base + 2 Mundial)</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <div class="card-num">20+</div>
+        <div class="card-label">Historias planificadas<br>con interacción</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📅</div>
+        <div class="card-num">14</div>
+        <div class="card-label">Días de contenido<br>antes de abrir</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚽</div>
+        <div class="card-num">2</div>
+        <div class="card-label">Reels especiales<br>temática Mundial</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fases-section">
+    <div class="section-title">Plan semana a semana</div>
+    <div class="section-sub">Cada pieza de contenido incluye cómo grabarla, cómo editarla y qué poner en el caption.</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showFase('f1', this)">Semana 1 — Curiosidad</button>
+      <button class="tab-btn" onclick="showFase('f2', this)">Semana 2 — Conexión</button>
+      <button class="tab-btn" onclick="showFase('f3', this)">Semana 3 — Deseo</button>
+      <button class="tab-btn" onclick="showFase('f4', this)">1 de julio — Apertura</button>
+    </div>
+
+    <!-- ===== FASE 1 ===== -->
+    <div class="fase-panel active" id="f1">
+      <div style="background:var(--warm);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--brown);line-height:1.6;">
+        <strong>📍 Contexto:</strong> Aún sin acceso al local. Configuramos perfiles y lanzamos las primeras historias de misterio. El objetivo es que la gente pregunte "¿qué es esto?"
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 17–18<br>Mar–Mié</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Antes del primer post</div>
+            <div class="tl-title">Configuración de cuentas</div>
+            <div class="tl-desc">Antes de publicar nada se deja todo listo para arrancar con fuerza desde el primer día.</div>
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tip">⚙️ Qué hacer</span><span class="prod-header-title">Pasos de configuración</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Crear cuenta de Instagram y TikTok con el nombre <strong>@crepeland</strong> (o el que decidan)</li>
+                  <li>Foto de perfil: logo de Crepeland sobre fondo claro o del color de marca</li>
+                  <li>Bio de Instagram: <strong>"🥞 Crepería en Guayaquil · Próximamente · 1 de julio 🍓"</strong></li>
+                  <li>Configurar WhatsApp Business con nombre, horario y mensaje de bienvenida automático</li>
+                  <li>Link en bio: puede ser un link a WhatsApp por ahora</li>
+                </ul>
+                <div class="prod-tip">💡 No publiques todavía el feed — que el primer contenido que vean sea intencional, no un perfil vacío.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 18<br>Miércoles</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias — Día 1</div>
+            <div class="tl-title">Misterio inicial — "Algo está por nacer"</div>
+            <div class="tl-desc">El primer contenido no revela nada. Solo genera curiosidad. Esto se puede hacer desde el celular sin ir al local.</div>
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">📱 Cómo grabarlo</span><span class="prod-header-title">3 historias secuenciales</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Historia 1:</strong> Pantalla completamente negra. Texto centrado en blanco: <em>"Algo está por nacer en Guayaquil…"</em> — tipografía limpia, sin más elementos.</li>
+                  <li><strong>Historia 2:</strong> Foto del local desde afuera, desenfocada o en silhouette — que se vea que es un local pero que no se lea nada. Texto: <em>"Muy pronto."</em></li>
+                  <li><strong>Historia 3:</strong> Encuesta de Instagram: <em>"¿Sabes qué viene aquí?"</em> → opciones: <strong>"Sí, lo sé 👀" / "No tengo idea 🤔"</strong></li>
+                </ul>
+                <div class="prod-tip">💡 Las 3 historias se hacen directo desde Instagram Stories con texto y stickers. Sin necesidad de editar en CapCut ni ir al local.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 19–20<br>Jue–Vie</div></div>
+          <div class="tl-line">
+            <div class="tl-type reel">● Reel 1</div>
+            <div class="tl-title">"Así nace Crepeland"</div>
+            <div class="tl-desc">El local vacío filmado con intención. No es un tour aburrido — es el primer capítulo de una historia. La magia está en cómo lo filmas, no en lo que hay adentro.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Lista de planos</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Plano 1:</strong> Puerta cerrada del local desde afuera — cámara quieta, 3 segundos. Que se vea la entrada tal cual.</li>
+                  <li><strong>Plano 2:</strong> Entras al local caminando despacio con el celular en mano — movimiento suave, sin sacudir. Modo slow motion si tu celular lo permite.</li>
+                  <li><strong>Plano 3:</strong> Detalle de una pared vacía — encuadra solo la pared, sin gente. Luz natural si hay ventanas.</li>
+                  <li><strong>Plano 4:</strong> La dueña toca una pared o mira el espacio — plano de sus manos o de espaldas mirando el local. No la enfoques de frente aún.</li>
+                  <li><strong>Plano 5:</strong> Plano amplio de todo el local vacío desde un rincón — que se vea el espacio completo.</li>
+                </ul>
+                <div class="prod-tip">💡 Graba cada plano mínimo 5 segundos aunque en el reel solo uses 2. Así tienes de dónde elegir al editar.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Edición en CapCut</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Abre CapCut, crea proyecto vertical (9:16)</li>
+                  <li>Ordena los planos: puerta → entrada → pared → manos → plano amplio</li>
+                  <li>Duración total: 20–28 segundos. Cada plano dura entre 3 y 5 segundos.</li>
+                  <li>Aplica una corrección de color suave: sube un poco el contraste, baja las luces para que se vea más cinematográfico</li>
+                  <li>Texto final sobre el último plano: <em>"Hoy es un espacio vacío."</em> pausa / <em>"Muy pronto será Crepeland."</em> — tipografía limpia, blanca.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-musica">🎵 Música</span><span class="prod-header-title">Qué poner</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Busca en la biblioteca de Instagram o CapCut: <strong>"cinematic lo-fi"</strong> o <strong>"calm ambient"</strong></li>
+                  <li>Que sea instrumental, suave, con algo de melancolía — como inicio de algo que está por comenzar</li>
+                  <li>Volumen al 60–70%, que no tape el silencio visual</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Hoy es un espacio vacío. Pero muy pronto será algo que vas a querer visitar. 🥞✨ Síguenos para descubrirlo."</em></li>
+                  <li>Hashtags: #Guayaquil #Crepería #Crepeland #ComidaGye #PróximamenteGye</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 20–22<br>Vie–Dom</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias</div>
+            <div class="tl-title">Semana 1 — Interacción y encuestas</div>
+            <div class="historias-grid" style="margin-top:8px;">
+              <div class="historia-card">
+                <h4>🍫 ¿Dulce o salado?</h4>
+                <p>Primera interacción real de la audiencia con el producto.</p>
+                <div class="como">Cómo: Encuesta de Instagram con fondo de color de marca. Texto grande: "Si fueras a Crepeland… ¿dulce o salado?" Opciones: 🍫 Dulce / 🧀 Salado</div>
+              </div>
+              <div class="historia-card">
+                <h4>🫙 ¿Nutella o Arequipe?</h4>
+                <p>La guerra clásica. Genera conversación natural.</p>
+                <div class="como">Cómo: Misma mecánica. Agrega emojis y usa colores distintos para cada opción si puedes. Guarda los resultados para mostrárselos después a la audiencia.</div>
+              </div>
+              <div class="historia-card">
+                <h4>💬 Caja de preguntas</h4>
+                <p>"¿Qué sabor querés ver en el menú?"</p>
+                <div class="como">Cómo: Sticker de "Pregunta" de Instagram. Responde cada sugerencia buena con una historia nueva mencionando al usuario — eso genera mucha fidelidad.</div>
+              </div>
+              <div class="historia-card">
+                <h4>⏳ Cuenta regresiva</h4>
+                <p>"Faltan X días para algo delicioso 🍓"</p>
+                <div class="como">Cómo: Sticker de cuenta regresiva de Instagram apuntando al 1 de julio. La gente puede activar la notificación automática — ese es el objetivo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== FASE 2 ===== -->
+    <div class="fase-panel" id="f2">
+      <div style="background:var(--warm);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--brown);line-height:1.6;">
+        <strong>📍 Contexto:</strong> El local está en remodelación. Ya hay seguidores con curiosidad. Mostramos el proceso con carácter humano y conectamos con el Mundial.
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 22–23<br>Dom–Lun</div></div>
+          <div class="tl-line">
+            <div class="tl-type reel">● Reel 2</div>
+            <div class="tl-title">"Así va quedando"</div>
+            <div class="tl-desc">Transformación en proceso. A la gente le encantan los before/after y los procesos reales. Este es el reel más compartible de esta etapa.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Cómo capturar la remodelación</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Time-lapse diario:</strong> Pon el celular en un punto fijo del local — siempre el mismo rincón, misma hora. Graba 30 segundos de time-lapse cada día. En 4 días tienes material para hacer el montaje.</li>
+                  <li><strong>Planos de acción:</strong> Manos pintando una pared. Alguien clavando algo o poniendo un letrero. Detalle de brocha con pintura.</li>
+                  <li><strong>Mobiliario llegando:</strong> Una silla entrando al local, una mesa siendo colocada — planos cortos, 3 segundos cada uno.</li>
+                  <li><strong>Momento humano:</strong> La dueña parada mirando el avance con un café en mano — que no pose, que sea espontáneo. Este plano es el más importante del reel.</li>
+                  <li><strong>Cierre:</strong> Plano amplio del estado actual del local — cómo va quedando hasta ese día.</li>
+                </ul>
+                <div class="prod-tip">💡 El time-lapse lo activas en la cámara del celular yendo a "Más modos" o "Time-lapse" según el modelo. Ponlo apoyado en algo fijo — no lo sostengas con la mano.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Montaje tipo transformación</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Empieza con el time-lapse: muestra el paso del tiempo de forma rápida y visual.</li>
+                  <li>Intercala los planos de acción: pintura → letrero → mobiliario — cortes rápidos al ritmo de la música.</li>
+                  <li>El momento humano (la dueña con el café) va después de los planos de acción — es el respiro emocional del reel.</li>
+                  <li>Cierra con el plano amplio actual + texto: <em>"Cada día más cerca 🥞"</em></li>
+                  <li>Duración total: 25–35 segundos.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-musica">🎵 Música</span><span class="prod-header-title">Qué poner</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Busca: <strong>"uplifting indie"</strong> o <strong>"montage acoustic"</strong> en CapCut o biblioteca de Instagram</li>
+                  <li>Que tenga energía pero no sea agresiva — algo que suene a "esto está construyendo hacia algo bueno"</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Cada día que pasa, Crepeland toma más forma. 🛠️🥞 ¿Ya guardaste esta cuenta? Porque el 1 de julio vas a querer estar aquí."</em></li>
+                  <li>Hashtags: #Crepeland #GuayaquilFood #Remodelación #PróximamenteGye</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 23–25<br>Mar–Jue</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias</div>
+            <div class="tl-title">BTS diario + arranque Mundial</div>
+            <div class="historias-grid" style="margin-top:8px;">
+              <div class="historia-card">
+                <h4>🎨 ¿Qué color va aquí?</h4>
+                <p>Mostrar dos opciones de decoración o colores reales del local.</p>
+                <div class="como">Cómo: Foto de dos paredes o muestras de color. Encuesta: "¿Cuál te gusta más?" Que la audiencia sienta que decidió algo real.</div>
+              </div>
+              <div class="historia-card">
+                <h4>📹 Vlog 15 seg</h4>
+                <p>"Hoy pasó esto en el local" — sin editar, crudo, auténtico.</p>
+                <div class="como">Cómo: Graba 15 segundos de lo que está pasando ese día. Sube directo a historias. Sin música, sin texto largo. Solo la realidad.</div>
+              </div>
+              <div class="historia-card mundial">
+                <h4>⚽ Arranque Mundial</h4>
+                <p>Primera historia conectando Crepeland con el Mundial.</p>
+                <div class="como">Cómo: Foto o video corto en el local + texto: "¿Y si ves el partido con un crepe en la mano? 🥞⚽" Encuesta: "¿Quién gana hoy?"</div>
+              </div>
+              <div class="historia-card">
+                <h4>⏳ Cuenta regresiva diaria</h4>
+                <p>"Faltan X días" — que se vuelva un ritual.</p>
+                <div class="como">Cómo: Sticker de cuenta regresiva de IG o texto simple sobre fondo de color de marca. Publicar siempre a la misma hora — crea hábito.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 24–25<br>Mié–Jue</div></div>
+          <div class="tl-line">
+            <div class="tl-type especial">● Reel Mundial 1</div>
+            <div class="tl-title">"El crepe ideal para ver el partido"</div>
+            <div class="tl-desc">Primer reel que conecta la marca con el Mundial. Contextual, divertido, muy compartible en grupos de WhatsApp durante los partidos.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Qué grabar y dónde</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Ambiente:</strong> Una camiseta de fútbol visible en el encuadre, una mesa de sala — que huela a partido aunque no muestres la tele.</li>
+                  <li><strong>Preparación rápida:</strong> Cortes ágiles — mezcla en sartén, crepe girando, ingrediente cayendo encima. 3–4 planos de 2 segundos cada uno.</li>
+                  <li><strong>El crepe terminado:</strong> En un plato sobre la mesa de sala. Fondo con la camiseta o algo futbolero en contexto.</li>
+                  <li><strong>Mano agarrándolo:</strong> Plano de la mano tomando el crepe — sin mostrar cara, que sea universal.</li>
+                </ul>
+                <div class="prod-tip">💡 No necesitas mostrar ningún partido real — eso tiene derechos de imagen. Solo el contexto visual (camiseta, mesa, ambiente) ya lo comunica perfectamente.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Ritmo rápido, energía de partido</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Empieza con el ambiente futbolero — 2 segundos para establecer el contexto</li>
+                  <li>Cortes rápidos de la preparación al ritmo de la música — que se sienta urgencia divertida</li>
+                  <li>El crepe terminado en mesa — plano de 3 segundos, que se vea rico</li>
+                  <li>Texto final: <em>"El acompañante oficial del partido 🏆⚽"</em></li>
+                  <li>Duración: 15–20 segundos máximo — tiene que ser rápido y directo.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"No hay partido sin antojo. 🥞⚽ Crepeland abre el 1 de julio — justo a tiempo para el Mundial."</em></li>
+                  <li>Hashtags: #Mundial2026 #Crepeland #FutbolYComida #GuayaquilFood</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== FASE 3 ===== -->
+    <div class="fase-panel" id="f3">
+      <div style="background:var(--warm);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--brown);line-height:1.6;">
+        <strong>📍 Contexto:</strong> El local ya está casi listo. Tenemos audiencia activa. Mostramos la identidad visual y los productos — que la gente quiera ir el 1 de julio sí o sí.
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 25–26<br>Jue–Vie</div></div>
+          <div class="tl-line">
+            <div class="tl-type reel">● Reel 3</div>
+            <div class="tl-title">"Esta es Crepeland"</div>
+            <div class="tl-desc">Presentación oficial de la identidad de marca. Este reel tiene que verse bonito — es la primera impresión formal.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Lista de planos</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>El letrero:</strong> Empieza muy cerrado en el logo o letrero del local, luego aleja la cámara lentamente para revelar el nombre completo y la fachada.</li>
+                  <li><strong>Detalles de marca:</strong> Colores en las paredes, tipografía del menú, detalle de la decoración — planos de 2–3 segundos muy encuadrados.</li>
+                  <li><strong>El menú:</strong> Una mano sosteniendo el menú impreso — primer plano de la portada o de un plato con su nombre.</li>
+                  <li><strong>La dueña en el local terminado:</strong> En su espacio, mirando hacia adentro o acomodando algo — no de frente a la cámara todavía, que se vea dueña de su lugar.</li>
+                  <li><strong>Plano final:</strong> El letrero del local bien encuadrado — como cierre visual limpio.</li>
+                </ul>
+                <div class="prod-tip">💡 Este reel necesita la mejor luz del día — grábalo en la mañana con luz natural entrando. Si tienes acceso a una luz LED portátil, úsala lateral para dar calidez.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Elegante y limpio</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Ritmo más lento que el reel de remodelación — este es para admirar, no para energizar.</li>
+                  <li>Orden: letrero (revelación) → detalles de marca → menú → la dueña → cierre con letrero.</li>
+                  <li>Corrección de color: tonos cálidos, que se vea acogedor y apetitoso.</li>
+                  <li>Texto al final: <em>"Julio 1. Ya casi. 🥞"</em> — tipografía elegante, sin exclamaciones.</li>
+                  <li>Duración: 20–30 segundos.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Esta es Crepeland. Y el 1 de julio abrimos nuestras puertas para ti. 🥞✨ ¿Ya saben qué viene?"</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 26–27<br>Vie–Sáb</div></div>
+          <div class="tl-line">
+            <div class="tl-type especial">● Reel Mundial 2</div>
+            <div class="tl-title">"Salado vs Dulce" — La gran final</div>
+            <div class="tl-desc">El enfrentamiento definitivo presentado como si fuera una final de Copa del Mundo. Se puede armar casi completamente en edición con las tomas del Reel 4 — alta viralidad, bajo esfuerzo.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Qué necesitas filmar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Crepe dulce:</strong> Uno con Nutella, fresas o Oreo — primer plano limpio sobre superficie clara. Que se vea irresistible.</li>
+                  <li><strong>Crepe salado:</strong> Uno con jamón, queso o lo que haya en el menú salado — mismo estilo de encuadre que el dulce, para que el paralelo funcione.</li>
+                  <li>Graba cada uno por separado con 5–8 segundos de plano fijo centrado.</li>
+                </ul>
+                <div class="prod-tip">💡 Si ya tienes las tomas del Reel 4 ("Los sabores de Crepeland"), puedes reutilizarlas aquí directamente. No hace falta grabar de nuevo.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo en CapCut</span><span class="prod-header-title">Formato de partido</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Pantalla dividida (split screen):</strong> CapCut tiene esta función en "Efectos → División de pantalla". Pon el crepe dulce a la izquierda y el salado a la derecha.</li>
+                  <li><strong>Texto tipo scoreboard:</strong> Arriba en el centro: <em>"🥞 LA GRAN FINAL 🏆"</em></li>
+                  <li>Debajo izquierda: <em>"DULCE 🍫"</em> — Debajo derecha: <em>"SALADO 🧀"</em></li>
+                  <li>Agrega estadísticas inventadas y divertidas: <em>"Dulce: 94% adictivo / Salado: 91% imposible de comer solo uno"</em></li>
+                  <li>Cierre: texto completo centrado: <em>"¿Por cuál vas? Vota en los comentarios 👇"</em></li>
+                  <li>Duración: 15–20 segundos — rápido y directo como un spot.</li>
+                </ul>
+                <div class="prod-tip">💡 Busca en CapCut la plantilla "versus" o "battle" — hay varias ya armadas que solo tienes que llenar con tus videos. Ahorra tiempo y quedan muy bien.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Esta es la final más importante del Mundial 🏆 No es entre selecciones. Es entre Dulce y Salado. ¿Por quién votas? 👇 Crepeland abre el 1 de julio — ven a probar al ganador."</em></li>
+                  <li>Hashtags: #Mundial2026 #Crepeland #DulceVsSalado #GuayaquilFood</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 27–28<br>Sáb–Dom</div></div>
+          <div class="tl-line">
+            <div class="tl-type reel">● Reel 4</div>
+            <div class="tl-title">"Los sabores de Crepeland"</div>
+            <div class="tl-desc">El reel más importante antes de la inauguración. La comida tiene que verse tan buena que la gente quiera ir ese mismo día.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar</span><span class="prod-header-title">Lista de planos — food content</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Ingredientes planos:</strong> Coloca los ingredientes sobre una superficie limpia (madera, mármol o tela oscura) — encuadra desde arriba (cenital). Nutella, fresas, Oreo, banano.</li>
+                  <li><strong>Mezcla en sartén:</strong> Manos vertiendo la mezcla — enfoca las manos, que el sartén ocupe todo el cuadro.</li>
+                  <li><strong>El crepe girando:</strong> Primer plano del crepe en el sartén mientras se cocina — este plano siempre funciona.</li>
+                  <li><strong>Ingredientes cayendo:</strong> Si puedes, graba en slow motion cómo cae la Nutella o las fresas sobre el crepe — ese plano es oro puro.</li>
+                  <li><strong>El crepe terminado:</strong> Encuadre cenital sobre plato bonito, superficie limpia. Luz de ventana lateral — que no haya sombras duras.</li>
+                  <li><strong>El primer mordisco:</strong> Alguien (la dueña o tú) lo corta y lo prueba — genuino, sin actuación. La reacción es el cierre emocional del reel.</li>
+                </ul>
+                <div class="prod-tip">💡 Para este reel, graba siempre cerca de una ventana con luz natural. Si tienes acceso a una luz LED, ponla lateral al plato. Nunca uses flash directo — aplana la comida visualmente.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Ritmo apetitoso</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Orden: ingredientes → mezcla → cocción → ingredientes cayendo → crepe terminado → mordisco.</li>
+                  <li>Cortes al ritmo de la música — no tan rápidos como el Mundial, no tan lentos como el de identidad. Punto medio apetitoso.</li>
+                  <li>Sube el contraste un poco y añade calidez (más amarillo/naranja) para que la comida se vea más rica.</li>
+                  <li>Texto al final: <em>"Ya probamos. Ahora es tu turno. Julio 1 🍓"</em></li>
+                  <li>Duración: 25–35 segundos.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-musica">🎵 Música</span><span class="prod-header-title">Qué poner</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Busca: <strong>"cozy lo-fi"</strong> o <strong>"Sunday morning"</strong> en CapCut</li>
+                  <li>Algo que suene a domingo en casa, cálido, que invite a quedarse — no acelerado.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Ya probamos los sabores. Y spoiler: están increíbles. 🥞🍓 El 1 de julio abrimos — ¿dulce o salado para ti? Cuéntanos 👇"</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 28–30<br>Dom–Mar</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias finales</div>
+            <div class="tl-title">Últimos 3 días — Calentamiento máximo</div>
+            <div class="historias-grid" style="margin-top:8px;">
+              <div class="historia-card">
+                <h4>📣 "¿Vendrías el 1 de julio?"</h4>
+                <p>Encuesta: "Sí, obvio 🙋" / "Puede que sí 👀"</p>
+                <div class="como">Cómo: Encuesta de IG sobre foto del local terminado. El objetivo es generar compromiso público — quien dice "sí" ya se sintió comprometido a ir.</div>
+              </div>
+              <div class="historia-card">
+                <h4>👥 "¿Con quién vendrías?"</h4>
+                <p>Solo / Pareja / Amigos / Familia</p>
+                <div class="como">Cómo: Poll o slider de IG. Sirve para entender el público y para que la gente empiece a imaginarse yendo — ese es el truco psicológico.</div>
+              </div>
+              <div class="historia-card">
+                <h4>🛎 Notificación del 1 de julio</h4>
+                <p>Sticker de cuenta regresiva — genera alerta automática.</p>
+                <div class="como">Cómo: En historias de IG, sticker "Cuenta regresiva" apuntando al 1 de julio a las 12pm. Texto: "Crepeland abre sus puertas 🥞" La gente activa la notificación y recibirá un aviso ese día.</div>
+              </div>
+              <div class="historia-card">
+                <h4>👀 Preview del menú</h4>
+                <p>Un vistazo — no todo. Que quede algo por descubrir.</p>
+                <div class="como">Cómo: Foto del menú ligeramente desenfocada o tapando algunos ítems. Texto: "El menú completo lo descubres el 1 de julio 👀" — genera curiosidad justo antes de abrir.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== FASE 4 ===== -->
+    <div class="fase-panel" id="f4">
+      <div style="background:var(--warm);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--brown);line-height:1.6;">
+        <strong>📍 Contexto:</strong> El gran día. Todo lo anterior construyó hacia este momento. El objetivo es generar el mayor movimiento posible en redes el mismo día de apertura.
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jun 30<br>Lunes</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias</div>
+            <div class="tl-title">Noche previa — "Mañana abrimos"</div>
+            <div class="historias-grid" style="margin-top:8px;">
+              <div class="historia-card">
+                <h4>✨ "Mañana abrimos"</h4>
+                <p>Historia simple. Impacto máximo.</p>
+                <div class="como">Cómo: Foto del local terminado, bien iluminado. Texto grande centrado: "Mañana abrimos. 🥞" Sin más. La simplicidad aquí funciona mejor que cualquier producción.</div>
+              </div>
+              <div class="historia-card">
+                <h4>🍳 Preparación final BTS</h4>
+                <p>Arreglos de última hora, mise en place.</p>
+                <div class="como">Cómo: Video de 10–15 segundos de la cocina preparándose — ingredientes acomodados, sartenes listas, decoración de último momento. Sin editar, directo a historias.</div>
+              </div>
+              <div class="historia-card">
+                <h4>😅 Momento humano</h4>
+                <p>"Esta noche no dormimos" — conecta emocionalmente.</p>
+                <div class="como">Cómo: Video corto de la dueña hablando directo a cámara, natural, sin guion. 10 segundos contando cómo se siente antes de la apertura. Eso vale más que cualquier producción.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jul 1<br>Todo el día</div></div>
+          <div class="tl-line">
+            <div class="tl-type historia">● Historias en tiempo real</div>
+            <div class="tl-title">Cobertura minuto a minuto</div>
+            <div class="historias-grid" style="margin-top:8px;">
+              <div class="historia-card">
+                <h4>🔑 La apertura</h4>
+                <p>El momento de abrir la puerta.</p>
+                <div class="como">Cómo: Video de la llave entrando a la cerradura y la puerta abriéndose — desde adentro mirando hacia afuera, o desde afuera viendo entrar a los primeros clientes. Este plano es el más importante del día.</div>
+              </div>
+              <div class="historia-card">
+                <h4>🧑‍🍳 Cocina en vivo</h4>
+                <p>Los primeros crepes del día, en tiempo real.</p>
+                <div class="como">Cómo: Video corto de 10–15 seg de la preparación en cocina. Que se escuche el sartén, el ambiente real. Sube directo sin editar — la autenticidad es el valor.</div>
+              </div>
+              <div class="historia-card">
+                <h4>😍 Reacciones de clientes</h4>
+                <p>Primer mordisco capturado en cámara.</p>
+                <div class="como">Cómo: Pide permiso al primer cliente que pruebe. Un video corto de su reacción genuina. Sin guion, sin actuación. Si dicen algo positivo espontáneamente, ese es el clip.</div>
+              </div>
+              <div class="historia-card">
+                <h4>🎁 Promoción del día</h4>
+                <p>Generar urgencia y fila desde temprano.</p>
+                <div class="como">Cómo: Historia con texto: "Los primeros [X] clientes reciben [algo especial] 🎁" — definir con la dueña qué será. Publicar desde las 9am para que la gente lo vea antes de salir.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date"><div class="tl-date-inner">Jul 1–2<br>Tarde–Noche</div></div>
+          <div class="tl-line">
+            <div class="tl-type reel">● Reel Especial de Inauguración</div>
+            <div class="tl-title">"Abrimos. Gracias por estar."</div>
+            <div class="tl-desc">El reel más importante de toda la estrategia. Se graba el 1 de julio durante el día y se edita express esa tarde — publicar antes de las 9pm si es posible.</div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-tomas">🎬 Tomas a grabar ese día</span><span class="prod-header-title">Lista completa — mini-doc</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><strong>Mañana antes de abrir:</strong> Local vacío, limpio, listo. La dueña de espaldas mirando el local — silencio y anticipación.</li>
+                  <li><strong>La apertura:</strong> La llave, la puerta abriéndose — grabar desde ambos lados si puedes.</li>
+                  <li><strong>Primeros clientes:</strong> Desde la puerta capturando su entrada y primera reacción al espacio.</li>
+                  <li><strong>El local lleno:</strong> Plano amplio desde un rincón — que se vea vida, gente, movimiento.</li>
+                  <li><strong>En cocina:</strong> El primer crepe del día siendo preparado y servido.</li>
+                  <li><strong>Reacciones:</strong> Clientes disfrutando — genuino. Pide permiso si vas a publicarlo.</li>
+                  <li><strong>Cierre:</strong> La dueña frente a cámara — puede ser solo un momento emotivo, 5 segundos. No necesita decir nada.</li>
+                </ul>
+                <div class="prod-tip">💡 Graba TODO durante el día aunque después uses solo el 20%. El error más común es no grabar suficiente en el día de apertura porque estás ocupado. Designa a alguien para grabar mientras tú atiendes.</div>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-edit">✂️ Cómo editarlo</span><span class="prod-header-title">Estructura de mini-doc</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Empieza con el local vacío de la mañana — silencio, anticipación.</li>
+                  <li>La puerta abriéndose — el punto de quiebre emocional del reel.</li>
+                  <li>Primeros clientes → cocina → local lleno — que se sienta la transformación en segundos.</li>
+                  <li>Reacciones genuinas — el clímax emocional.</li>
+                  <li>Cierre con texto: <em>"Gracias por hacer esto posible. Bienvenidos a Crepeland. 🥞"</em></li>
+                  <li>Duración: 30–45 segundos — este puede ser el más largo de todos.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-musica">🎵 Música</span><span class="prod-header-title">El track más importante de la estrategia</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li>Busca algo emotivo con build-up — que empiece suave y suba al momento de abrir la puerta.</li>
+                  <li>Referencia de búsqueda: <strong>"emotional cinematic build"</strong> o <strong>"hopeful instrumental"</strong> en CapCut.</li>
+                  <li>Este track es el que hace llorar a la dueña cuando lo ve — ese es el objetivo.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="prod-block">
+              <div class="prod-header" onclick="toggleProd(this)">
+                <div class="prod-header-left"><span class="prod-badge badge-caption">📝 Caption</span><span class="prod-header-title">Texto para publicar</span></div>
+                <span class="prod-arrow">▼</span>
+              </div>
+              <div class="prod-body">
+                <ul class="prod-list">
+                  <li><em>"Hoy fue el día. Gracias a todos los que nos siguieron desde el principio, votaron en las encuestas y creyeron en Crepeland antes de verlo. Esto apenas empieza. 🥞❤️"</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ENTREGABLES -->
+  <div class="entregables-section">
+    <div class="section-title">Entregables mensuales del paquete</div>
+    <div class="section-sub">Lo que incluye el servicio contratado cada mes.</div>
+    <div class="entregables-grid">
+      <div class="entregable-card">
+        <div class="num">4</div>
+        <div class="label">Reels editados<br>para redes</div>
+      </div>
+      <div class="entregable-card">
+        <div class="num">4</div>
+        <div class="label">Posts gráficos<br>para feed</div>
+      </div>
+      <div class="entregable-card">
+        <div class="num">4</div>
+        <div class="label">Adaptaciones<br>para historias</div>
+      </div>
+      <div class="entregable-card" style="background:var(--caramel);">
+        <div class="num">+2</div>
+        <div class="label">Reels extra<br>Mundial (junio)</div>
+      </div>
+    </div>
+    <div style="background:rgba(74,124,89,0.08);border-radius:14px;padding:16px 20px;margin-top:16px;font-size:13px;color:var(--text);border-left:3px solid var(--green);">
+      ✅ El reel especial de inauguración se entrega <strong>como parte del lanzamiento</strong>, no cuenta como entregable extra del mes.
+    </div>
+  </div>
+
+  <!-- PAQUETE -->
+  <div class="paquete-section">
+    <div class="section-title">Paquete contratado</div>
+    <div class="section-sub">Lo que Crepeland recibe mes a mes.</div>
+    <div class="paquete-box">
+      <div class="paquete-price">$150 <span>/ mes</span></div>
+      <div class="paquete-items">
+        <div class="paquete-item">Reunión inicial y definición del estilo</div>
+        <div class="paquete-item">Planificación mensual de contenido</div>
+        <div class="paquete-item">1 visita mensual de hasta 3 horas</div>
+        <div class="paquete-item">Grabación de fotos y videos</div>
+        <div class="paquete-item">Dirección básica de contenido</div>
+        <div class="paquete-item">Edición vertical + textos simples</div>
+        <div class="paquete-item">1 ronda de correcciones</div>
+        <div class="paquete-item">Publicación del contenido</div>
+        <div class="paquete-item">Redacción de copys</div>
+        <div class="paquete-item">Respuesta básica a mensajes (1x día)</div>
+        <div class="paquete-item">Configuración de IG, TikTok y WA Business</div>
+        <div class="paquete-item">Informe mensual básico</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <div class="notas-section">
+    <div class="section-title">Notas operativas clave</div>
+    <div class="section-sub">Lo que necesitamos coordinar para que todo fluya.</div>
+    <div class="nota-box"><strong>📱 Producción 100% con teléfono:</strong> Todo el contenido se graba con celular. Para los reels de comida, siempre busca una ventana con luz natural — es la mejor iluminación gratuita. Luz lateral al plato, nunca de frente ni flash.</div>
+    <div class="nota-box"><strong>📅 Primera visita al local:</strong> Tentativa para la semana del 16 de junio (miércoles 17 o jueves 18). En esa visita se graba el Reel 1 y las primeras historias. El local no necesita estar listo — el proceso es parte del contenido.</div>
+    <div class="nota-box"><strong>🔐 Acceso a las cuentas:</strong> Necesitamos acceso a Instagram y TikTok esta semana o el fin de semana para configurar perfiles y bio antes del primer post.</div>
+    <div class="nota-box"><strong>✂️ Herramienta de edición:</strong> Toda la edición se hace en <strong>CapCut</strong> — es gratuito, tiene plantillas de split screen, stickers y corrección de color. Sin necesidad de apps de pago.</div>
+    <div class="nota-box"><strong>⚽ Reels del Mundial:</strong> El Reel Mundial 2 ("Salado vs Dulce") se puede armar completamente en CapCut con las tomas del Reel 4 — sin nueva visita al local ni grabación adicional.</div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Estrategia preparada por <strong>WEY Studio</strong> · Kevin Cabezas · @wey.studio</p>
+  <p style="margin-top:6px;">Crepeland — Plan de Lanzamiento Digital · Junio–Julio 2026</p>
+</footer>
+
+<script>
+  function showFase(id, btn) {
+    document.querySelectorAll('.fase-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleProd(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.prod-arrow');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    arrow.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
